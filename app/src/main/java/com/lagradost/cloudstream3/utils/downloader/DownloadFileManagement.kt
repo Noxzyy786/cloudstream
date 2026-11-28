@@ -58,14 +58,13 @@ object DownloadFileManagement {
      * Returns the file and a string to be stored for future file retrieval.
      * UniFile.filePath is not sufficient for storage.
      * */
-        internal fun Context.getBasePath(): Pair<SafeFile?, String?> {
-                val privateDir = java.io.File(this.filesDir, "offline_downloads")
-                        if (!privateDir.exists()) privateDir.mkdirs()
-                                val noMedia = java.io.File(privateDir, ".nomedia")
-                                        if (!noMedia.exists()) noMedia.createNewFile()
-                                                val path = privateDir.absolutePath
-                                                        return basePathToFile(this, path) to path
-                                                            }
+         internal fun Context.getBasePath(): Pair<SafeFile?, String?> {
+        val privateDir = java.io.File(this.filesDir, "offline_downloads").apply { mkdirs() }
+        java.io.File(privateDir, ".nomedia").apply { if (!exists()) createNewFile() }
+        val path = privateDir.absolutePath
+        return basePathToFile(this, path) to path
+         }
+         
                                                             
 
     internal fun getFileName(
